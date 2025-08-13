@@ -5,7 +5,7 @@ import 'package:luxury_real_estate_flutter_ui_kit/configs/app_size.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/configs/app_style.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/controller/customer_needs_controller.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/controller/myneeds_controller.dart';
-import 'package:luxury_real_estate_flutter_ui_kit/views/requirement_update./req_update.dart';
+
 
 
 import 'package:flutter/material.dart';
@@ -16,6 +16,7 @@ import 'package:html/parser.dart' as html;
 import 'package:html_unescape/html_unescape.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/routes/app_routes.dart';
+import 'package:luxury_real_estate_flutter_ui_kit/views/requirement_update/req_update.dart';
 
 
 

@@ -131,7 +131,7 @@ _logoutUser(BuildContext context) async {
   if (token != null) {
     try {
       final response = await http.post(
-        Uri.parse('https://project.artisans.qa/realestate/api/logout'),
+        Uri.parse('http://sanadqatar.com/api/logout'),
         headers: {
           'Authorization': 'Bearer $token',
         },

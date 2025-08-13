@@ -67,7 +67,13 @@ findingUsHelpfulBottomSheet(BuildContext context) {
                 children: List.generate(profileController.findingUsImageList.length, (index) {
                   return GestureDetector(
                     onTap: () {
-                      profileController.updateEmoji(index);
+                      profileController.updateEmoji(index);       Get.back();
+                         Get.snackbar(
+                         'Submitted',
+                         'Reaction Submitted',
+                           snackPosition: SnackPosition.TOP,
+                       );   
+             
                     },
                     child: Column(
                       children: [

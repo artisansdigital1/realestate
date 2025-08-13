@@ -90,7 +90,7 @@ class EditProfileController extends GetxController {
     try {
       isLoading.value = true;
       final response = await http.get(
-        Uri.parse('https://project.artisans.qa/realestate/api/user/my-profile'),
+        Uri.parse('http://sanadqatar.com/api/user/my-profile'),
         headers: {'Authorization': 'Bearer $token'},
       );
 

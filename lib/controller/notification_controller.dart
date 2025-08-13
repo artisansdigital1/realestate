@@ -18,7 +18,7 @@ class NotificationController extends GetxController {
   Future<void> fetchNotifications() async {
     try {
       isLoading(true);
-      final response = await http.get(Uri.parse("https://project.artisans.qa/realestate/api/notifications"));
+      final response = await http.get(Uri.parse("http://sanadqatar.com/api/notifications"));
 
       if (response.statusCode == 200) {
         print("API Response: ${response.body}");

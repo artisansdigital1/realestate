@@ -21,7 +21,7 @@ class MyNeedsController extends GetxController {
 
     final response = await http.get(
       Uri.parse(
-          'https://project.artisans.qa/realestate/api/user/my-requirements'),
+          'http://sanadqatar.com/api/user/my-requirements'),
       headers: {
         'Authorization': 'Bearer $token',
       },

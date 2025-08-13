@@ -57,7 +57,7 @@ class ActivityController extends GetxController {
   Future<void> fetchServiceTypes({int limit = 10, int offset = 0}) async {
     try {
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/service-masters?limit=10&offset=0"),
+        Uri.parse("http://sanadqatar.com/api/service-masters?limit=10&offset=0"),
       );
 
       if (response.statusCode == 200) {
@@ -75,7 +75,7 @@ class ActivityController extends GetxController {
   }
 
   Future<void> fetchServiceDetails(int serviceId) async {
-    final url = 'https://project.artisans.qa/realestate/api/service-details/$serviceId';
+    final url = 'http://sanadqatar.com/api/service-details/$serviceId';
 
     try {
       final response = await http.get(Uri.parse(url));
@@ -98,7 +98,7 @@ class ActivityController extends GetxController {
 
 
  /* Future<void> fetchServiceDetails(int serviceId) async {
-    final url = 'https://project.artisans.qa/realestate/api/service-details/$serviceId';
+    final url = 'http://sanadqatar.com/api/service-details/$serviceId';
 
     try {
       final response = await http.get(Uri.parse(url));

@@ -75,7 +75,7 @@ class RequirementUpdateController extends GetxController {
   }
 
   Future<void> updateRequirement(int requirementId, String title, String description, int locationId) async {
-    final url = Uri.parse('https://project.artisans.qa/realestate/api/user/update-requirement');
+    final url = Uri.parse('http://sanadqatar.com/api/user/update-requirement');
     final token = await UserTypeManager.getToken();
 
     final response = await http.post(
@@ -106,7 +106,7 @@ class RequirementUpdateController extends GetxController {
     loading.value = true;
     final response = await http.get(
       Uri.parse(
-          'https://project.artisans.qa/realestate/api/locations?limit=$limit&offset=$offset'),
+          'http://sanadqatar.com/api/locations?limit=$limit&offset=$offset'),
     );
 
     if (response.statusCode == 200) {

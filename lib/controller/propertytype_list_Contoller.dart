@@ -25,7 +25,7 @@ class PropertyTypeListController extends GetxController {
     print("Passed purpose: $purpose");
 
     isLoading(true); // Start loading
-    final String apiUrl = "https://project.artisans.qa/realestate/api/properties?id=$id&purpose=$purpose";
+    final String apiUrl = "http://sanadqatar.com/api/properties?id=$id&purpose=$purpose";
 
 
 

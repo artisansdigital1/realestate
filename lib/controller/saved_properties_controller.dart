@@ -56,7 +56,7 @@ class SavedPropertiesController extends GetxController {
     }
 
     final url =
-        'https://project.artisans.qa/realestate/api/user/wishlist?limit=10&offset=0';
+        'http://sanadqatar.com/api/user/wishlist?limit=10&offset=0';
 
     final headers = {
       'Authorization': 'Bearer $token',

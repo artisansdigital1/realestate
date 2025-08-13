@@ -243,7 +243,7 @@ class _SavedPropertiesViewState extends State<SavedPropertiesView> {
                             if (token != null) {
                               // Make the API call to remove from wishlist
                               final url = Uri.parse(
-                                  'https://project.artisans.qa/realestate/api/user/remove-wishlist/${property.id}');
+                                  'http://sanadqatar.com/api/user/remove-wishlist/${property.id}');
 
                               final response = await http.delete(
                                 url,

@@ -80,7 +80,7 @@ class _EditProfileViewState extends State<EditProfileView> {
     try {
       isLoading.value = true;
       final response = await http.get(
-        Uri.parse('https://project.artisans.qa/realestate/api/user/my-profile'),
+        Uri.parse('http://sanadqatar.com/api/user/my-profile'),
         headers: {'Authorization': 'Bearer $token'},
       );
 
@@ -322,7 +322,7 @@ class _EditProfileViewState extends State<EditProfileView> {
           try {
             var request = http.MultipartRequest(
               'POST',
-              Uri.parse('https://project.artisans.qa/realestate/api/user/update-profile'),
+              Uri.parse('http://sanadqatar.com/api/user/update-profile'),
             );
             request.headers['Authorization'] = 'Bearer $token';
 

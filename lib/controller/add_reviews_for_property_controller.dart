@@ -27,7 +27,7 @@ class AddReviewsForPropertyController extends GetxController {
     try {
       // If token is not null, send review to the API
       final response = await http.post(
-        Uri.parse('https://project.artisans.qa/realestate/api/store-property-review'),
+        Uri.parse('http://sanadqatar.com/api/store-property-review'),
         body: {
           'property_id': propertyId.toString(),
           'rating': rating.value.toString(),

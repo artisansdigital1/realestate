@@ -17,9 +17,13 @@ import 'package:luxury_real_estate_flutter_ui_kit/model/profile_model.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/configs/share_pref.dart';
 import 'saved_properties_controller.dart';
 import 'package:flutter/foundation.dart';
+import 'package:luxury_real_estate_flutter_ui_kit/model/banner_model.dart';
+import 'package:luxury_real_estate_flutter_ui_kit/configs/app_size.dart';
+import 'package:luxury_real_estate_flutter_ui_kit/controller/propertytype_list_Contoller.dart';
 
 
 class HomeController extends GetxController {
+  final PropertyTypeListController propertyTypeListController = Get.put(PropertyTypeListController());
   TextEditingController searchController = TextEditingController();
   RxInt selectProperty = 0.obs;
   RxInt selectCountry = 0.obs;
@@ -40,6 +44,8 @@ class HomeController extends GetxController {
   var mapDataResponse = Rx<MapDataResponse?>(null);
   RxMap<int, bool> isSavedMap = RxMap<int, bool>();
   Rx<UserProfile?> userProfile = Rx<UserProfile?>(null);
+  var homeBanner = Rx<HomeBannerResponse?>(null);
+  var isLoadingBanner = false.obs;
 
   @override
 
@@ -51,6 +57,7 @@ class HomeController extends GetxController {
     fetchAgents();
     fetchNewProperty(purpose);
     checkTokenAndFetchProfile();
+    fetchHomeBanner();
     print("Current purpose: $purpose");// Fetch property types when the controller initializes
   }
 
@@ -59,6 +66,7 @@ class HomeController extends GetxController {
   // Function to check token and fetch profile data if token exists
   Future<void> checkTokenAndFetchProfile() async {
     final token = await UserTypeManager.getToken();
+    print('---------token home $token');
     if (token != null) {
       // If token exists, fetch the profile from the API
       await _fetchProfileData(token);
@@ -67,13 +75,31 @@ class HomeController extends GetxController {
       userProfile.value = null;
     }
   }
+  Future<void> fetchHomeBanner() async {
+    try {
+      isLoadingBanner.value = true; // Show loading indicator
+      final response = await http.get(
+        Uri.parse("http://sanadqatar.com/api/get-home-banner"),
+      );
 
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        homeBanner.value = HomeBannerResponse.fromJson(data); // Parse and store banner data
+      } else {
+        Get.snackbar("Error", "Failed to load home banner");
+      }
+    } catch (e) {
+      Get.snackbar("Error", "An error occurred: $e");
+    } finally {
+      isLoadingBanner.value = false; // Hide loading indicator
+    }
+  }
   // API call to fetch user profile
   Future<void> _fetchProfileData(String token) async {
     try {
       isLoading.value = true;
       final response = await http.get(
-        Uri.parse('https://project.artisans.qa/realestate/api/user/my-profile'),
+        Uri.parse('http://sanadqatar.com/api/user/my-profile'),
         headers: {'Authorization': 'Bearer $token'},
       );
 
@@ -96,7 +122,7 @@ class HomeController extends GetxController {
 
 
   Future<void> fetchMapData() async {
-    final String url = "https://project.artisans.qa/realestate/api/map-data";
+    final String url = "http://sanadqatar.com/api/map-data";
 
     try {
       // Set loading state to tru
@@ -134,7 +160,7 @@ class HomeController extends GetxController {
   Future<void> fetchPropertyTypes({int limit = 10, int offset = 0}) async {
     try {
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/property-types?limit=10&offset=0"),
+        Uri.parse("http://sanadqatar.com/api/property-types?limit=10&offset=0"),
       );
 
       if (response.statusCode == 200) {
@@ -154,7 +180,7 @@ class HomeController extends GetxController {
   Future<void> fetchServiceTypes({int limit = 10, int offset = 0}) async {
     try {
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/service-masters?limit=10&offset=0"),
+        Uri.parse("http://sanadqatar.com/api/service-masters?limit=10&offset=0"),
       );
 
       if (response.statusCode == 200) {
@@ -175,7 +201,7 @@ class HomeController extends GetxController {
   Future<void> fetchServiceList(int serviceId) async {
     try {
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/service-list?servive_master_id=$serviceId"),
+        Uri.parse("http://sanadqatar.com/api/service-list?servive_master_id=$serviceId"),
       );
 
       if (response.statusCode == 200) {
@@ -208,7 +234,7 @@ class HomeController extends GetxController {
     try {
       isLoading.value = true;
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/featured-properties?purpose=$purpose"),
+        Uri.parse("http://sanadqatar.com/api/featured-properties?purpose=$purpose"),
       );
 
       if (response.statusCode == 200) {
@@ -237,7 +263,7 @@ class HomeController extends GetxController {
 
     try {
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/user/check-in-wishlist?property_id=$propertyId"),
+        Uri.parse("http://sanadqatar.com/api/user/check-in-wishlist?property_id=$propertyId"),
         headers: {'Authorization': 'Bearer $token'},
       );
 
@@ -261,7 +287,7 @@ class HomeController extends GetxController {
 
     try {
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/user/add-to-wishlist/$propertyId"),
+        Uri.parse("http://sanadqatar.com/api/user/add-to-wishlist/$propertyId"),
         headers: {'Authorization': 'Bearer $token'},
       );
 
@@ -286,7 +312,7 @@ class HomeController extends GetxController {
 
     try {
       final response = await http.delete(
-        Uri.parse("https://project.artisans.qa/realestate/api/user/remove-wishlist/$propertyId"),
+        Uri.parse("http://sanadqatar.com/api/user/remove-wishlist/$propertyId"),
         headers: {'Authorization': 'Bearer $token'},
       );
 
@@ -317,7 +343,7 @@ class HomeController extends GetxController {
 
     try {
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/user/add-to-wishlist/$propertyId"),
+        Uri.parse("http://sanadqatar.com/api/user/add-to-wishlist/$propertyId"),
         headers: {'Authorization': 'Bearer $token'},
       );
 
@@ -346,7 +372,7 @@ class HomeController extends GetxController {
 
     try {
       final response = await http.delete(
-        Uri.parse("https://project.artisans.qa/realestate/api/user/remove-wishlist/$propertyId"),
+        Uri.parse("http://sanadqatar.com/api/user/remove-wishlist/$propertyId"),
         headers: {'Authorization': 'Bearer $token'},
       );
 
@@ -378,7 +404,7 @@ class HomeController extends GetxController {
       isLoading.value = true;
       // Using the dynamic limit and offset values in the API URL
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/featured-properties?purpose=$purpose"),
+        Uri.parse("http://sanadqatar.com/api/featured-properties?purpose=$purpose"),
       );
 
       if (response.statusCode == 200) {
@@ -414,7 +440,7 @@ class HomeController extends GetxController {
       isLoading.value = true;
       // Using the dynamic limit and offset values in the API URL
       final response = await http.get(
-        Uri.parse("https://project.artisans.qa/realestate/api/new-properties?purpose=$purpose"),
+        Uri.parse("http://sanadqatar.com/api/new-properties?purpose=$purpose"),
         headers: {
           "Content-Type": "application/json",
         },
@@ -470,7 +496,7 @@ class HomeController extends GetxController {
   }) async {
 
 
-    const String apiUrl = "https://project.artisans.qa/realestate/api/properties";
+    const String apiUrl = "http://sanadqatar.com/api/properties";
 
     // Encode the bedroomList as a JSON-like string
 
@@ -520,7 +546,7 @@ class HomeController extends GetxController {
     print('Fetching details for property ID: $propertyId');  // Debugging print
 
     // Construct the URL by embedding the propertyId directly into the endpoint
-    final String url = 'https://project.artisans.qa/realestate/api/property/$propertyId';
+    final String url = 'http://sanadqatar.com/api/property/$propertyId';
 
     try {
       // Make the GET request
@@ -548,7 +574,7 @@ class HomeController extends GetxController {
 
 
   Future<void> fetchAgents() async {
-    const String url = 'https://project.artisans.qa/realestate/api/agents';
+    const String url = 'http://sanadqatar.com/api/agents';
 
     print('Fetching agents data...');
 
@@ -596,9 +622,27 @@ class HomeController extends GetxController {
     selectCountry.value = index;
     // Dynamically set the purpose based on the index
     purpose = (index == 0) ? 'rent' : 'sale';
-    print("Current purpose: $purpose");// Index 0 is for rent, index 1 is for buy
-    fetchFeaturedProperty(purpose);
-    fetchNewProperty(purpose);// Fetch the featured properties with the updated purpose
+    print("Current purpose: $purpose"); // Index 0 is for rent, index 1 is for buy
+
+    // Skip fetching featuredProperties and newProperties if index is AppSize.size2
+    if (index != AppSize.size2) {
+      fetchFeaturedProperty(purpose);
+      fetchNewProperty(purpose);
+
+      // Ensure propertyTypes is not empty and index is within bounds
+      if (propertyTypes.isNotEmpty && index < propertyTypes.length) {
+        // Get the property type ID from the propertyTypes list
+        final propertyTypeId = propertyTypes[index].id.toString();
+
+        // Call fetchTypeProperties from PropertyTypeListController
+        propertyTypeListController.fetchTypeProperties(
+          id: propertyTypeId, // Pass the property type ID
+          purpose: purpose,
+        );
+      } else {
+        print("Property types list is empty or index is out of bounds.");
+      }
+    }
   }
 
 

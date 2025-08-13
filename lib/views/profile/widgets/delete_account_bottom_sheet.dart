@@ -126,7 +126,7 @@ _deleteUser(BuildContext context) async {
   if (token != null) {
     try {
       final response = await http.post(
-        Uri.parse('https://project.artisans.qa/realestate/api/delete-account'),
+        Uri.parse('http://sanadqatar.com/api/delete-account'),
         headers: {
           'Authorization': 'Bearer $token',
         },

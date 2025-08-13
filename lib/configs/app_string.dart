@@ -25,6 +25,7 @@ class AppString {
   static const String contactNumber = "+974 98989 898";
   static const String didNotReceiveTheCode = "Didn’t receive the code? ";
   static const String area = "Area ";
+    static const String signUp = "Sign Up";
 
   static const String searchCountry = "Search Country";
   static const String seeall= "See all Properties";
@@ -46,6 +47,10 @@ class AppString {
 
   static const String orText = "or ";
 
+  static const String email = "Email";
+  static const String password = "Password";
+  static const String confirmPassword = "Confirm Password";
+  
   static const String hiFrancis = "Hi, Customer";
   static const String welcome = "Welcome";
   static const String buy = "Buy";

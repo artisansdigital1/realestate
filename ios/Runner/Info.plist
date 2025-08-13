@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Luxury Real Estate</string>
+	<string>Sanad</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>luxury_real_estate_flutter_ui_kit</string>
+	<string>Sanad</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -23,7 +23,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
     <string>This app needs access to location when open.</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>This app requires access to the photo library</string>
+    <string>We use your photo library so you can select and upload photos to your profile and posts.</string>
     <key>NSCameraUsageDescription</key>
     <string>This app requires access to the camera</string>
 	<key>CFBundleVersion</key>

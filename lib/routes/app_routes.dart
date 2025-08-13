@@ -50,7 +50,6 @@ import 'package:luxury_real_estate_flutter_ui_kit/views/property_list/enquiryfor
 import 'package:luxury_real_estate_flutter_ui_kit/views/requirements/requirements.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/views/customer_needs/customer_needs.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/views/profile/my_needs/myneeds.dart';
-import 'package:luxury_real_estate_flutter_ui_kit/views/requirement_update./req_update.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/views/customer_needs/needs_detail.dart';
 import 'package:luxury_real_estate_flutter_ui_kit/views/home/property_map_screen.dart';
 
@@ -116,7 +115,7 @@ class AppRoutes {
     GetPage(name: splashView, page: () => SplashView()),
     GetPage(name: onboardView, page: () => OnboardView()),
     GetPage(name: loginView, page: () => LoginView()),
-    GetPage(name: otpView, page: () => OtpView()),
+   // GetPage(name: otpView, page: () => OtpView()),
     GetPage(name: registerView, page: () => RegisterView()),
     GetPage(name: homeView, page: () => HomeView()),
     GetPage(name: enquiryForm, page: () => EnquiryForm()),

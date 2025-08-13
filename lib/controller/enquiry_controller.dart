@@ -74,7 +74,7 @@ class EnquiryController extends GetxController {
     try {
       // Call the API
       final response = await http.post(
-        Uri.parse('https://project.artisans.qa/realestate/api/user/booking'),
+        Uri.parse('http://sanadqatar.com/api/user/booking'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',

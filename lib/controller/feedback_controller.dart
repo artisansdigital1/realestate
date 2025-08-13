@@ -51,7 +51,7 @@ class FeedbackController extends GetxController {
   }
 
   Future<void> submitFeedback() async {
-    final String url = "https://project.artisans.qa/realestate/api/app-rating?"
+    final String url = "http://sanadqatar.com/api/app-rating?"
         "rating=${rating.value}&"
         "comment=${Uri.encodeComponent(aboutFeedbackController.text)}&"
         "name=${Uri.encodeComponent(fullNameController.text)}&"

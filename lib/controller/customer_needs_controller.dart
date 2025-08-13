@@ -17,7 +17,7 @@ class CustomerNeedsController extends GetxController {
   Future<void> fetchCustomerNeeds() async {
     loading.value = true;
     final response = await http.get(
-        Uri.parse('https://project.artisans.qa/realestate/api/requirements'));
+        Uri.parse('http://sanadqatar.com/api/requirements'));
 
     if (response.statusCode == 200) {
       final apiResponse = CustomerneedsModel.fromJson(json.decode(response.body));

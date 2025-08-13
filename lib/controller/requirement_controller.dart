@@ -83,7 +83,7 @@ class RequirementController extends GetxController {
   Future<void> fetchLocations({int limit = 10, int offset = 0}) async {
     loading.value = true;
     final response = await http.get(
-      Uri.parse('https://project.artisans.qa/realestate/api/locations?limit=$limit&offset=$offset'),
+      Uri.parse('http://sanadqatar.com/api/locations?limit=$limit&offset=$offset'),
     );
 
     if (response.statusCode == 200) {
@@ -156,7 +156,7 @@ class RequirementController extends GetxController {
     // If all fields are valid, proceed with API call
     try {
       final response = await http.post(
-        Uri.parse('https://project.artisans.qa/realestate/api/user/save-requirement'),
+        Uri.parse('http://sanadqatar.com/api/user/save-requirement'),
         headers: {
           'Authorization': 'Bearer $token',
         },
